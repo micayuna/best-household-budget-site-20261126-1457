@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth — Household Budget Planner</title>
+<meta name="description" content="Hearth keeps a household's whole budget in one place: income, spending, bills, budgets and savings goals, with real figures and nothing left as a placeholder.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 L29 16 L25 16 L25 28 L19 28 L19 20 L13 20 L13 28 L7 28 L7 16 L3 16 Z" fill="#f4ead8"/><path d="M16 7 L16 12" stroke="#d96c3f" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text"><strong>Hearth</strong><small>Household Budget Planner</small></span>
+  </a>
+  <nav class="mainnav" aria-label="Sections">
+    <a href="#/" data-route="">Dashboard</a>
+    <a href="#/transactions" data-route="transactions">Transactions</a>
+    <a href="#/budgets" data-route="budgets">Budgets</a>
+    <a href="#/bills" data-route="bills">Bills</a>
+    <a href="#/goals" data-route="goals">Goals</a>
+    <a href="#/reports" data-route="reports">Reports</a>
+  </nav>
+  <div class="household-chip" id="household-chip">The Alvarez Household · Nov 2026</div>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<footer class="foot">
+  <p><strong>Hearth</strong> — every figure on this page is the household's own record. Data stays in this browser; nothing is sent anywhere.</p>
+  <p><a href="#/reports">Monthly reports</a> · <a href="#/budgets">Category budgets</a> · <a href="#/goals">Savings goals</a></p>
+</footer>
+
+<nav class="mobilenav" aria-label="Sections">
+  <a href="#/" data-route="">⌂ Home</a>
+  <a href="#/transactions" data-route="transactions">▤ Money</a>
+  <a href="#/budgets" data-route="budgets">▦ Budgets</a>
+  <a href="#/bills" data-route="bills">◷ Bills</a>
+  <a href="#/goals" data-route="goals">⬢ Goals</a>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

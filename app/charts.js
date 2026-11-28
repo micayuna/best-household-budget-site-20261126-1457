@@ -43,7 +43,7 @@ function barsSVG() {
     bars += '<text x="' + (x + 36) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="#5b6a60">' + monthLabel(r.month).slice(0, 3) + '</text>';
   });
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Income versus spending, June to November 2026">' +
-    '<line x1="14" y1="' + base + '" x2="' + (W - 10) + '" y2="' + base + '" stroke="#e6dccb" stroke-width="1"/>' + bars + '</svg>' +
+    '<line x1="14" y1="' + base + '" x2="' + (W - 10) + '" y2="' + base + '" stroke="#d9e0d3" stroke-width="1"/>' + bars + '</svg>' +
     '<p class="legend"><span><span class="dot" style="background:#2e7d5b"></span>Income</span><span><span class="dot" style="background:#d96c3f"></span>Spent</span></p>';
 }
 
@@ -63,7 +63,7 @@ function trendSVG(ym) {
   let grid = "";
   [0, 1, 2].forEach(function (k) {
     const gy = (H - padB) - k * (H - padB - padT) / 2;
-    grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - 10) + '" y2="' + gy + '" stroke="#eee4d2" stroke-width="1"/>';
+    grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - 10) + '" y2="' + gy + '" stroke="#e3e8dd" stroke-width="1"/>';
     grid += '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11" fill="#5b6a60">$' + Math.round(max * k / 2) + '</text>';
   });
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Daily spending in ' + monthLabel(ym) + '">' + grid +
@@ -80,7 +80,7 @@ function ringSVG(pct, size, color) {
   const r = size / 2 - 7, cx = size / 2, cy = size / 2, circ = 2 * Math.PI * r;
   const dash = Math.max(pct / 100 * circ, 1);
   return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + pct + '% saved">' +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#eee4d2" stroke-width="9"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#e3e8dd" stroke-width="9"/>' +
     '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
     '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#22312a">' + pct + '%</text></svg>';
 }

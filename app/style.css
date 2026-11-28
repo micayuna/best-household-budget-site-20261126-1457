@@ -184,8 +184,8 @@ input[type="range"] { width: 100%; accent-color: var(--green); margin: 6px 0 10p
     box-shadow: 0 -2px 12px rgba(34, 49, 42, 0.10);
   }
   .mobilenav a {
-    color: var(--ink-soft); text-decoration: none; font-size: 0.7rem; font-weight: 700;
-    padding: 6px 2px; border-radius: 8px; text-align: center; flex: 1 1 0; min-width: 0;
+    color: var(--ink-soft); text-decoration: none; font-size: 0.62rem; font-weight: 700;
+    padding: 6px 1px; border-radius: 8px; text-align: center; flex: 1 1 0; min-width: 0;
     white-space: nowrap; overflow: hidden;
   }
   .mobilenav a.active { color: var(--green); background: #eef3ec; }

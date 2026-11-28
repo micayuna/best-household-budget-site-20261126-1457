@@ -152,6 +152,18 @@ button.small { padding: 6px 12px; font-size: 0.88rem; }
 .paid { color: var(--green-soft); font-weight: 700; }
 .due { color: var(--terra); font-weight: 700; }
 .goal-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.goal-body { display: flex; gap: 16px; align-items: center; margin-top: 6px; }
+.goal-body svg { flex: none; }
+.goal-mini { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.goal-mini:first-of-type { border-top: 0; padding-top: 0; }
+.goal-mini svg { flex: none; }
+ul.plain { margin: 0 0 0.7em; padding-left: 18px; }
+ul.plain li { margin-bottom: 6px; }
+
+/* ---- planner sliders ---- */
+input[type="range"] { width: 100%; accent-color: var(--green); margin: 6px 0 10px; }
+.field output { font-weight: 700; color: var(--ink); }
+
 .chart-note { font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px; }
 
 /* ---- footer / mobile nav ---- */
@@ -172,8 +184,9 @@ button.small { padding: 6px 12px; font-size: 0.88rem; }
     box-shadow: 0 -2px 12px rgba(34, 49, 42, 0.10);
   }
   .mobilenav a {
-    color: var(--ink-soft); text-decoration: none; font-size: 0.78rem; font-weight: 700;
-    padding: 6px 8px; border-radius: 8px; text-align: center;
+    color: var(--ink-soft); text-decoration: none; font-size: 0.7rem; font-weight: 700;
+    padding: 6px 2px; border-radius: 8px; text-align: center; flex: 1 1 0; min-width: 0;
+    white-space: nowrap; overflow: hidden;
   }
   .mobilenav a.active { color: var(--green); background: #eef3ec; }
   .foot { padding-bottom: 110px; }

@@ -53,7 +53,8 @@ const HEARTH_SEED = {
     { id: "t28", date: "2026-11-25", type: "expense", category: "insurance", note: "Home insurance — monthly", amount: 210.00, who: "Daniel" },
     { id: "t29", date: "2026-11-26", type: "expense", category: "entertainment", note: "Streaming + board game", amount: 47.50, who: "Sofia" },
     { id: "t30", date: "2026-11-26", type: "income", category: "income", note: "Savings interest", amount: 18.20, who: "Maya" },
-    { id: "t31", date: "2026-11-27", type: "expense", category: "transport", note: "Fuel — Shell station", amount: 61.75, who: "Daniel" }
+    { id: "t31", date: "2026-11-27", type: "expense", category: "transport", note: "Fuel — Shell station", amount: 61.75, who: "Daniel" },
+    { id: "t33", date: "2026-11-03", type: "expense", category: "transport", note: "Car loan payment — November", amount: 212, who: "Daniel" }
   ],
   bills: [
     { id: "b01", name: "Rent", day: 1, amount: 1850, category: "housing", paid: true },
@@ -64,7 +65,13 @@ const HEARTH_SEED = {
     { id: "b06", name: "Phone plan — family", day: 20, amount: 110, category: "utilities", paid: true },
     { id: "b07", name: "Home insurance", day: 25, amount: 210, category: "insurance", paid: true },
     { id: "b08", name: "Gym — FitLife", day: 5, amount: 45, category: "health", paid: true },
-    { id: "b09", name: "Streaming bundle", day: 12, amount: 32, category: "entertainment", paid: true }
+    { id: "b09", name: "Streaming bundle", day: 12, amount: 32, category: "entertainment", paid: true },
+    { id: "b10", name: "Car loan", day: 3, amount: 212, category: "transport", paid: true }
+  ],
+  // The household's one loan. Its $212 monthly payment is bill b10
+  // above and transaction t33 below, so the ledger stays honest.
+  debts: [
+    { id: "d01", name: "Family car loan", balance: 6400, apr: 6.9, payment: 212, note: "2021 sedan, bought March 2024 — $212 a month, due on the 3rd" }
   ],
   // Digital subscriptions, separate from the fixed bills above: small
   // monthly charges that are easy to forget. Paused ones cost nothing

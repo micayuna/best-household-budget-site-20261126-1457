@@ -20,6 +20,11 @@ function loadState() {
         // Records saved by the first version have no member or
         // subscription data; fill the gaps instead of wiping them.
         if (!Array.isArray(parsed.subscriptions)) parsed.subscriptions = JSON.parse(JSON.stringify(HEARTH_SEED.subscriptions));
+        if (!Array.isArray(parsed.debts)) parsed.debts = JSON.parse(JSON.stringify(HEARTH_SEED.debts));
+        // Records saved before the car loan joined the ledger: add its
+        // bill and its November payment so the books still balance.
+        if (!parsed.bills.some(function (b) { return b.id === "b10"; })) parsed.bills.push({ id: "b10", name: "Car loan", day: 3, amount: 212, category: "transport", paid: true });
+        if (!parsed.transactions.some(function (t) { return t.id === "t33"; })) parsed.transactions.push({ id: "t33", date: "2026-11-03", type: "expense", category: "transport", note: "Car loan payment — November", amount: 212, who: "Daniel" });
         parsed.transactions.forEach(function (t) { if (!t.who) t.who = "Maya"; });
         parsed.goals.forEach(function (g) { if (g.due === undefined) g.due = ""; });
         return parsed;

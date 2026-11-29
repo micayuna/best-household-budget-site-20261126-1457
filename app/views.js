@@ -103,8 +103,8 @@ function viewDashboard() {
     '<div class="card" style="margin-bottom:18px"><h2>Spending day by day</h2><p>Every day of ' + monthLabel(state.month) + ' — the orange dashed line is the daily average.</p>' + trendSVG(state.month) + '</div>' +
     '<div class="grid grid-3" style="margin-bottom:18px">' +
     '<div class="card"><h2>Who spent what</h2><p>November spending by household member.</p>' + memberRows + '</div>' +
-    '<div class="card"><h2>Due in the next 7 days</h2><p>Bills that still need paying before Nov 30.</p><ul class="plain">' + soonList + '</ul><p><a href="#/bills">All bills →</a></p></div>' +
-    '<div class="card"><h2>Savings goals</h2><p>How far along the household is.</p>' + goalRings + '<p><a href="#/goals">All goals →</a> · <a href="#/planner">Plan the split →</a></p></div>' +
+    '<div class="card"><h2>Due in the next 7 days</h2><p>Bills that still need paying before Nov 30.</p><ul class="plain">' + soonList + '</ul><p><a href="#/bills">All bills →</a> · <a href="#/calendar">See the whole month →</a></p></div>' +
+    '<div class="card"><h2>Savings goals</h2><p>How far along the household is.</p>' + goalRings + '<p><a href="#/goals">All goals →</a> · <a href="#/planner">Plan the split →</a> · <a href="#/accounts">Where the money sits →</a></p></div>' +
     '</div>' +
     '<div class="grid grid-2">' +
     '<div class="card"><h2>Latest activity</h2><p>The most recent money in and out.</p>' +
@@ -192,7 +192,14 @@ function viewBills() {
     '<div class="card stat good"><div class="label">Already paid</div><div class="value money">' + money(paidTotal) + '</div><div class="sub">' + state.bills.filter(function (b) { return b.paid; }).length + ' bills settled</div></div>' +
     '<div class="card stat ' + (unpaid.length ? "warn" : "good") + '"><div class="label">Still to pay</div><div class="value money">' + money(unpaidTotal) + '</div><div class="sub">' + unpaid.length + ' bill' + (unpaid.length === 1 ? "" : "s") + ' left in ' + monthLabel(state.month).split(" ")[0] + '</div></div>' +
     '</div>' +
-    '<div class="card"><h2>All bills</h2><p>Tap “Mark paid” when a bill goes out — the totals above update at once. Subscriptions live separately under <a href="#/subscriptions">Subscriptions</a>.</p>' + rows + '</div>';
+    '<div class="card"><h2>All bills</h2><p>Tap “Mark paid” when a bill goes out — the totals above update at once. Subscriptions live separately under <a href="#/subscriptions">Subscriptions</a>.</p>' + rows + '</div>' +
+    '<div class="card" style="margin-top:18px"><h2>Add a bill</h2><p>A new recurring bill joins the list above and the calendar at once — mark it paid each month as it goes out.</p>' +
+    '<form class="inline" id="bill-form">' +
+    '<div class="field" style="flex:1;min-width:180px">Bill<input name="name" type="text" maxlength="60" required placeholder="e.g. Car wash club"></div>' +
+    '<div class="field">Amount $<input name="amount" type="number" min="0.01" step="0.01" required placeholder="25.00" style="width:120px"></div>' +
+    '<div class="field">Due on day<input name="day" type="number" min="1" max="28" required value="1" style="width:90px"></div>' +
+    '<div class="field">Category<select name="category">' + state.categories.filter(function (c) { return c.id !== "income"; }).map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join("") + '</select></div>' +
+    '<button type="submit">Add bill</button></form></div>';
 }
 
 // ---------- goals ----------

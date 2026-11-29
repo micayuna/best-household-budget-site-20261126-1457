@@ -10,7 +10,10 @@ const ROUTES = {
   "goals": viewGoals,
   "reports": viewReports,
   "planner": viewPlanner,
-  "subscriptions": viewSubscriptions
+  "subscriptions": viewSubscriptions,
+  "calendar": viewCalendar,
+  "accounts": viewAccounts,
+  "debt": viewDebt
 };
 
 function currentRoute() {
@@ -85,6 +88,13 @@ function wireForms() {
       input.addEventListener("input", syncPlan);
     });
   }
+  // Debt payoff calculator: every input recomputes the payoff at once.
+  const debtForm = document.getElementById("debt-form");
+  if (debtForm) {
+    debtForm.querySelectorAll("input").forEach(function (input) {
+      input.addEventListener("input", updateDebtResults);
+    });
+  }
 }
 
 // ---------- actions ----------
@@ -110,6 +120,10 @@ function onAction(e) {
   if (action === "toggle-sub") {
     const sub = state.subscriptions.find(function (s) { return s.id === el.getAttribute("data-id"); });
     if (sub) { sub.active = !sub.active; saveState(); render(); }
+  }
+  if (action === "cal-day") {
+    const day = Number(el.getAttribute("data-day"));
+    if (Number.isFinite(day) && day >= 1) { state.calDay = day; render(); }
   }
   if (action === "edit-budget") {
     const cat = catById(el.getAttribute("data-id"));
@@ -193,6 +207,24 @@ function onSubmit(e) {
       day: Number.isFinite(day) && day >= 1 && day <= 28 ? day : 1,
       active: true,
       note: form.note.value.trim() || "Added November 2026"
+    });
+    saveState();
+    render();
+    return;
+  }
+  if (e.target.id === "bill-form") {
+    e.preventDefault();
+    const form = e.target;
+    const amount = Number(form.amount.value);
+    const day = Number(form.day.value);
+    if (!form.name.value.trim() || !Number.isFinite(amount) || amount <= 0) return;
+    state.bills.push({
+      id: uid("b"),
+      name: form.name.value.trim(),
+      day: Number.isFinite(day) && day >= 1 && day <= 28 ? day : 1,
+      amount: Math.round(amount * 100) / 100,
+      category: form.category.value,
+      paid: false
     });
     saveState();
     render();
